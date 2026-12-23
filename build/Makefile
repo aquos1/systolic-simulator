@@ -322,6 +322,30 @@ src/report.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sim_lib.dir/build.make CMakeFiles/sim_lib.dir/src/report.cpp.s
 .PHONY : src/report.cpp.s
 
+src/simulator.o: src/simulator.cpp.o
+.PHONY : src/simulator.o
+
+# target to build an object file
+src/simulator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sim_lib.dir/build.make CMakeFiles/sim_lib.dir/src/simulator.cpp.o
+.PHONY : src/simulator.cpp.o
+
+src/simulator.i: src/simulator.cpp.i
+.PHONY : src/simulator.i
+
+# target to preprocess a source file
+src/simulator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sim_lib.dir/build.make CMakeFiles/sim_lib.dir/src/simulator.cpp.i
+.PHONY : src/simulator.cpp.i
+
+src/simulator.s: src/simulator.cpp.s
+.PHONY : src/simulator.s
+
+# target to generate assembly for a file
+src/simulator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sim_lib.dir/build.make CMakeFiles/sim_lib.dir/src/simulator.cpp.s
+.PHONY : src/simulator.cpp.s
+
 src/state.o: src/state.cpp.o
 .PHONY : src/state.o
 
@@ -490,6 +514,30 @@ tests/test_main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sim_tests.dir/build.make CMakeFiles/sim_tests.dir/tests/test_main.cpp.s
 .PHONY : tests/test_main.cpp.s
 
+tests/test_simulator.o: tests/test_simulator.cpp.o
+.PHONY : tests/test_simulator.o
+
+# target to build an object file
+tests/test_simulator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sim_tests.dir/build.make CMakeFiles/sim_tests.dir/tests/test_simulator.cpp.o
+.PHONY : tests/test_simulator.cpp.o
+
+tests/test_simulator.i: tests/test_simulator.cpp.i
+.PHONY : tests/test_simulator.i
+
+# target to preprocess a source file
+tests/test_simulator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sim_tests.dir/build.make CMakeFiles/sim_tests.dir/tests/test_simulator.cpp.i
+.PHONY : tests/test_simulator.cpp.i
+
+tests/test_simulator.s: tests/test_simulator.cpp.s
+.PHONY : tests/test_simulator.s
+
+# target to generate assembly for a file
+tests/test_simulator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sim_tests.dir/build.make CMakeFiles/sim_tests.dir/tests/test_simulator.cpp.s
+.PHONY : tests/test_simulator.cpp.s
+
 tests/test_tiles.o: tests/test_tiles.cpp.o
 .PHONY : tests/test_tiles.o
 
@@ -568,6 +616,9 @@ help:
 	@echo "... src/report.o"
 	@echo "... src/report.i"
 	@echo "... src/report.s"
+	@echo "... src/simulator.o"
+	@echo "... src/simulator.i"
+	@echo "... src/simulator.s"
 	@echo "... src/state.o"
 	@echo "... src/state.i"
 	@echo "... src/state.s"
@@ -589,6 +640,9 @@ help:
 	@echo "... tests/test_main.o"
 	@echo "... tests/test_main.i"
 	@echo "... tests/test_main.s"
+	@echo "... tests/test_simulator.o"
+	@echo "... tests/test_simulator.i"
+	@echo "... tests/test_simulator.s"
 	@echo "... tests/test_tiles.o"
 	@echo "... tests/test_tiles.i"
 	@echo "... tests/test_tiles.s"

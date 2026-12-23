@@ -864,6 +864,8 @@ CMakeFiles/sim_npu.dir/src/main.cpp.o: \
   /Users/yashpersonal/systolic/include/sim/state.hpp \
   /Users/yashpersonal/systolic/include/sim/matrix.hpp \
   /Users/yashpersonal/systolic/include/sim/report.hpp \
+  /Users/yashpersonal/systolic/include/sim/simulator.hpp \
+  /Users/yashpersonal/systolic/include/sim/trace.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/usr/include/c++/v1/iostream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/usr/include/c++/v1/istream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX14.5.sdk/usr/include/c++/v1/ostream \

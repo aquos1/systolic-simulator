@@ -9,6 +9,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/sim_lib.dir/src/matrix.cpp.o.d"
   "CMakeFiles/sim_lib.dir/src/report.cpp.o"
   "CMakeFiles/sim_lib.dir/src/report.cpp.o.d"
+  "CMakeFiles/sim_lib.dir/src/simulator.cpp.o"
+  "CMakeFiles/sim_lib.dir/src/simulator.cpp.o.d"
   "CMakeFiles/sim_lib.dir/src/state.cpp.o"
   "CMakeFiles/sim_lib.dir/src/state.cpp.o.d"
   "CMakeFiles/sim_lib.dir/src/tiles.cpp.o"

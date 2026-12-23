@@ -19,3 +19,4 @@ void test_tiles();
 void test_check();
 void test_trace();
 void test_invariants();
+void test_simulator();

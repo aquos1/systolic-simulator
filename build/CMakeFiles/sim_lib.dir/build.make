@@ -184,6 +184,20 @@ CMakeFiles/sim_lib.dir/src/report.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sim_lib.dir/src/report.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/yashpersonal/systolic/src/report.cpp -o CMakeFiles/sim_lib.dir/src/report.cpp.s
 
+CMakeFiles/sim_lib.dir/src/simulator.cpp.o: CMakeFiles/sim_lib.dir/flags.make
+CMakeFiles/sim_lib.dir/src/simulator.cpp.o: /Users/yashpersonal/systolic/src/simulator.cpp
+CMakeFiles/sim_lib.dir/src/simulator.cpp.o: CMakeFiles/sim_lib.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/yashpersonal/systolic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/sim_lib.dir/src/simulator.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sim_lib.dir/src/simulator.cpp.o -MF CMakeFiles/sim_lib.dir/src/simulator.cpp.o.d -o CMakeFiles/sim_lib.dir/src/simulator.cpp.o -c /Users/yashpersonal/systolic/src/simulator.cpp
+
+CMakeFiles/sim_lib.dir/src/simulator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sim_lib.dir/src/simulator.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/yashpersonal/systolic/src/simulator.cpp > CMakeFiles/sim_lib.dir/src/simulator.cpp.i
+
+CMakeFiles/sim_lib.dir/src/simulator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sim_lib.dir/src/simulator.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/yashpersonal/systolic/src/simulator.cpp -o CMakeFiles/sim_lib.dir/src/simulator.cpp.s
+
 # Object files for target sim_lib
 sim_lib_OBJECTS = \
 "CMakeFiles/sim_lib.dir/src/config.cpp.o" \
@@ -193,7 +207,8 @@ sim_lib_OBJECTS = \
 "CMakeFiles/sim_lib.dir/src/check.cpp.o" \
 "CMakeFiles/sim_lib.dir/src/trace.cpp.o" \
 "CMakeFiles/sim_lib.dir/src/invariants.cpp.o" \
-"CMakeFiles/sim_lib.dir/src/report.cpp.o"
+"CMakeFiles/sim_lib.dir/src/report.cpp.o" \
+"CMakeFiles/sim_lib.dir/src/simulator.cpp.o"
 
 # External object files for target sim_lib
 sim_lib_EXTERNAL_OBJECTS =
@@ -206,9 +221,10 @@ libsim_lib.a: CMakeFiles/sim_lib.dir/src/check.cpp.o
 libsim_lib.a: CMakeFiles/sim_lib.dir/src/trace.cpp.o
 libsim_lib.a: CMakeFiles/sim_lib.dir/src/invariants.cpp.o
 libsim_lib.a: CMakeFiles/sim_lib.dir/src/report.cpp.o
+libsim_lib.a: CMakeFiles/sim_lib.dir/src/simulator.cpp.o
 libsim_lib.a: CMakeFiles/sim_lib.dir/build.make
 libsim_lib.a: CMakeFiles/sim_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/yashpersonal/systolic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX static library libsim_lib.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/yashpersonal/systolic/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX static library libsim_lib.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/sim_lib.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sim_lib.dir/link.txt --verbose=$(VERBOSE)
 

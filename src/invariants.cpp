@@ -1,6 +1,7 @@
 #include "sim/invariants.hpp"
 
 #include <cassert>
+#include <iostream>
 #include <string>
 
 namespace sim {
@@ -74,6 +75,10 @@ InvariantResult check_tick_invariants(const SimState& state) {
     return fail("dma.target_buf_id must differ from grid.active_buf_id");
   }
 
+  if (!state.config.double_buffer && state.dma.busy && grid_active) {
+    return fail("single-buffer mode cannot overlap DMA with MAC or drain");
+  }
+
   return {};
 }
 
@@ -96,13 +101,28 @@ InvariantResult check_finished_invariants(const SimState& state,
   if (state.stats.total_cycles != accounted) {
     return fail("cycle accounting identity failed");
   }
+  if (state.dma.busy || state.grid.busy || state.grid.draining) {
+    return fail("finished run must leave DMA and grid idle");
+  }
+  for (int i = 0; i < kBankCount; ++i) {
+    if (state.banks[static_cast<size_t>(i)].state != BankState::EMPTY) {
+      return fail("finished run must leave every bank EMPTY");
+    }
+  }
+  if (state.completed_dma_transfers !=
+      static_cast<uint64_t>(state.schedule.total_tiles)) {
+    return fail("completed DMA transfers must equal total tiles");
+  }
   return {};
 }
 
 void assert_tick_invariants(const SimState& state) {
 #ifndef NDEBUG
   const InvariantResult result = check_tick_invariants(state);
-  assert(result.ok && result.error.c_str());
+  if (!result.ok) {
+    std::cerr << result.error << "\n";
+  }
+  assert(result.ok);
 #else
   (void)state;
 #endif

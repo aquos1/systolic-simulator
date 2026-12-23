@@ -3,6 +3,8 @@
 #include "sim/check.hpp"
 #include "sim/matrix.hpp"
 
+#include <limits>
+
 void test_check() {
   sim::Matrix a = sim::make_matrix(2, 3);
   sim::Matrix b = sim::make_matrix(3, 2);
@@ -39,4 +41,16 @@ void test_check() {
   const sim::CheckResult fail = sim::check_against_reference(bad, a, b, 1e-3);
   CHECK(!fail.pass);
   CHECK(fail.max_abs_err > 1.0f);
+
+  sim::Matrix nan_c = c;
+  sim::matrix_at(nan_c, 0, 0) = std::numeric_limits<float>::quiet_NaN();
+  const sim::CheckResult nan_fail =
+      sim::check_against_reference(nan_c, a, b, 1e-3);
+  CHECK(!nan_fail.pass);
+
+  sim::Matrix empty = c;
+  empty.data.clear();
+  const sim::CheckResult empty_fail =
+      sim::check_against_reference(empty, a, b, 1e-3);
+  CHECK(!empty_fail.pass);
 }

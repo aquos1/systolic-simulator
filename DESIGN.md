@@ -86,16 +86,13 @@ struct Stats {
 
 # Tick Order
 
-Run this exact sequence on every iteration of while (!done) so bank transitions never race and cycle buckets stay mutually exclusive:
+Run these five steps in order on every iteration of `while (!state.done)`.
 
-Complete DMA: If dma.busy, decrement dma.ticks_left. When it reaches 0, set banks[dma.target_buf_id].state = BankState::READY, add dma.bytes_in_flight to stats.bytes_from_dram, and clear dma.busy = false.
-Prefetch next tile: If !dma.busy and there is a remaining tile to schedule, pick an EMPTY bank (if !config.double_buffer, only start when grid.busy == false). Set bank.state = BankState::LOADING, populate dma, and compute ticks_left = config.dram_latency + ceil(bytes / config.dram_bw_bytes_per_tick).
-Dispatch grid: If !grid.busy, find a READY bank matching the next needed k_tile (or start of a new (m_tile, n_tile) output tile). Mark bank.state = BankState::COMPUTING, set grid.busy = true, and set grid.cycles_remaining (e.g., 8 for cycle-approximate tile execution).
-Step grid or record stall:
-If grid.busy: execute one MAC tick (grid.cycles_remaining--, stats.active_mac_cycles++). If cycles_remaining == 0, accumulate into C tile; if it was the last k_tile for (m_tile, n_tile), count drain/writeback ticks in stats.drain_cycles, release grid.busy = false, and set banks[grid.active_buf_id].state = BankState::EMPTY.
-Else if dma.busy and any bank is LOADING: stats.stall_dram_wait++.
-Else: stats.stall_sram_full++ (or mark done if all tiles are finished and drained).
-Emit trace & advance: Record DMA, MAC, and STALL spans/counters for cycle, then stats.total_cycles++.
+1. Complete DMA: If `dma.busy`, decrement `dma.ticks_left`. When `dma.ticks_left <= 0`, copy A and B tiles for `dma.tile` from DRAM into the target bank, set that bank `READY`, add `dma.bytes_in_flight` to `stats.bytes_from_dram`, increment `completed_dma_transfers`, and clear the DMA slot. A transfer issued on tick T is first decremented on tick T+1 and becomes READY on tick T + `dma_ticks(config)`.
+2. Prefetch: If `!dma.busy` and `schedule.next_prefetch < schedule.total_tiles`, start a load. With double buffering, any `EMPTY` bank may load, including while the grid is busy or draining. With `--no-double-buffer`, all banks must be `EMPTY` and the grid must be neither busy nor draining. Pick the lowest-index `EMPTY` bank, mark it `LOADING`, fill the DMA slot with `ticks_left = dma_ticks(config)` and `bytes_in_flight = kTileBytes`, then increment `schedule.next_prefetch`. Tile data is copied at DMA completion, not at issue.
+3. Dispatch: If `!grid.busy && !grid.draining`, find the `READY` bank whose tile equals `tile_from_index(schedule.next_compute)`. Mark it `COMPUTING`, set `grid.busy`, `grid.cycles_remaining = kMacCycles`, and increment `schedule.next_compute`. A bank that became READY in step 1 of this same tick may be dispatched now.
+4. Step grid or record stall: Exactly one branch runs. If `grid.busy`, this is a MAC tick: add the current `p` products from the computing bank into `acc`, decrement `cycles_remaining`, and increment `active_mac_cycles`. When MAC ends on a non-final `k_tile`, release the bank and keep `acc`. When MAC ends on the last `k_tile`, start `kDrainCycles` drain ticks and keep the bank `COMPUTING`. Else if `grid.draining`, count one drain tick; on the last drain tick write `C` from `acc`, zero `acc`, and release the bank. Else if `dma.busy`, increment `stall_dram_wait`. Else increment `stall_sram_full`.
+5. Emit trace & advance: Record the DMA slice and the step-4 bucket for this cycle, increment `total_cycles` and `cycle`, then set `done` if every tile has been dispatched and the grid and DMA are idle.
 
 # Invariants
 Assert these in unit tests and debug builds on every run:

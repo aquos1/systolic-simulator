@@ -12,6 +12,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/yashpersonal/systolic/tests/test_config.cpp" "CMakeFiles/sim_tests.dir/tests/test_config.cpp.o" "gcc" "CMakeFiles/sim_tests.dir/tests/test_config.cpp.o.d"
   "/Users/yashpersonal/systolic/tests/test_invariants.cpp" "CMakeFiles/sim_tests.dir/tests/test_invariants.cpp.o" "gcc" "CMakeFiles/sim_tests.dir/tests/test_invariants.cpp.o.d"
   "/Users/yashpersonal/systolic/tests/test_main.cpp" "CMakeFiles/sim_tests.dir/tests/test_main.cpp.o" "gcc" "CMakeFiles/sim_tests.dir/tests/test_main.cpp.o.d"
+  "/Users/yashpersonal/systolic/tests/test_simulator.cpp" "CMakeFiles/sim_tests.dir/tests/test_simulator.cpp.o" "gcc" "CMakeFiles/sim_tests.dir/tests/test_simulator.cpp.o.d"
   "/Users/yashpersonal/systolic/tests/test_tiles.cpp" "CMakeFiles/sim_tests.dir/tests/test_tiles.cpp.o" "gcc" "CMakeFiles/sim_tests.dir/tests/test_tiles.cpp.o.d"
   "/Users/yashpersonal/systolic/tests/test_trace.cpp" "CMakeFiles/sim_tests.dir/tests/test_trace.cpp.o" "gcc" "CMakeFiles/sim_tests.dir/tests/test_trace.cpp.o.d"
   )

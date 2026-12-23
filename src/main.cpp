@@ -2,7 +2,9 @@
 #include "sim/invariants.hpp"
 #include "sim/matrix.hpp"
 #include "sim/report.hpp"
+#include "sim/simulator.hpp"
 #include "sim/state.hpp"
+#include "sim/trace.hpp"
 
 #include <iostream>
 #include <stdexcept>
@@ -24,12 +26,17 @@ int main(int argc, char** argv) {
     sim::Matrix b = sim::make_matrix(parsed.config.k, parsed.config.n);
     sim::fill_deterministic(a, b);
     sim::SimState state = sim::make_state(parsed.config, a, b);
-    sim::assert_tick_invariants(state);
-
-    sim::print_config_summary(state.config, std::cout);
-    std::cout << "Tick loop:      not implemented yet\n";
-    std::cout << "Trace path:     " << state.config.trace_path << "\n";
-    return 0;
+    sim::TraceWriter trace;
+    const sim::SimResult result = sim::run_simulation(state, trace);
+    const sim::InvariantResult finished =
+        sim::check_finished_invariants(state, result.check);
+    trace.write_file(state.config.trace_path);
+    sim::print_report(state.config, result.stats, result.check, std::cout);
+    if (!finished.ok) {
+      std::cerr << "error: " << finished.error << "\n";
+      return 1;
+    }
+    return result.check.pass ? 0 : 1;
   } catch (const std::exception& ex) {
     std::cerr << "error: " << ex.what() << "\n";
     return 1;
