@@ -82,33 +82,33 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SIM-01 | TBD | Pending |
-| SIM-02 | TBD | Pending |
-| SIM-03 | TBD | Pending |
-| SIM-04 | TBD | Pending |
-| SIM-05 | TBD | Pending |
-| SIM-06 | TBD | Pending |
-| CHK-01 | TBD | Pending |
-| CHK-02 | TBD | Pending |
-| CHK-03 | TBD | Pending |
-| CHK-04 | TBD | Pending |
-| ACC-01 | TBD | Pending |
-| ACC-02 | TBD | Pending |
-| ACC-03 | TBD | Pending |
-| ACC-04 | TBD | Pending |
-| TRC-01 | TBD | Pending |
-| TRC-02 | TBD | Pending |
-| TRC-03 | TBD | Pending |
-| TRC-04 | TBD | Pending |
-| TRC-05 | TBD | Pending |
-| TRC-06 | TBD | Pending |
-| DEMO-01 | TBD | Pending |
+| SIM-01 | Phase 2 | Pending |
+| SIM-02 | Phase 2 | Pending |
+| SIM-03 | Phase 2 | Pending |
+| SIM-04 | Phase 2 | Pending |
+| SIM-05 | Phase 2 | Pending |
+| SIM-06 | Phase 2 | Pending |
+| CHK-01 | Phase 2 | Pending |
+| CHK-02 | Phase 1 | Pending |
+| CHK-03 | Phase 2 | Pending |
+| CHK-04 | Phase 3 | Pending |
+| ACC-01 | Phase 2 | Pending |
+| ACC-02 | Phase 2 | Pending |
+| ACC-03 | Phase 3 | Pending |
+| ACC-04 | Phase 2 | Pending |
+| TRC-01 | Phase 3 | Pending |
+| TRC-02 | Phase 3 | Pending |
+| TRC-03 | Phase 1 | Pending |
+| TRC-04 | Phase 3 | Pending |
+| TRC-05 | Phase 2 | Pending |
+| TRC-06 | Phase 3 | Pending |
+| DEMO-01 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 21 total
-- Mapped to phases: 0
-- Unmapped: 21
+- Mapped to phases: 21
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-12-23*
-*Last updated: 2026-12-23 after initial definition*
+*Last updated: 2026-12-23 after roadmap creation*
