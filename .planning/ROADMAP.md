@@ -29,7 +29,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User can set `m`, `k`, `n`, DRAM latency, DRAM bandwidth, buffering, trace path and tolerance to valid values and see them accepted
   4. User can read `DESIGN.md` and find exactly one rule each for DMA timing, prefetch in both buffer modes, bank release after every `k_tile`, drain, cycle attribution, termination and golden tolerance
 **Notes**: Choose the input caps and whether `rel_tol` is a constant or a flag. Research also recommends `-ffp-contract=off`, an opt-in ASan/UBSan build and CMake 3.20 here.
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Rewrite DESIGN.md: five-step tick rules (D-01 to D-04), semantics table, worked example, golden check rule, input bounds
+- [ ] 01-02-PLAN.md — Golden check returns FAIL on NaN, Inf, empty or wrong-size `C`; add `kRelTol = 1e-5`
+- [ ] 01-03-PLAN.md — Range-checked CLI integers, input caps, finite `--abs-tol`; CMake 3.20, `-ffp-contract=off`, `SIM_SANITIZE`
 
 ### Phase 2: Tick Engine and Cycle Oracles
 **Goal**: A deterministic tick-loop run computes a correct `C` and charges every cycle to exactly one bucket
@@ -73,7 +78,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Spec Lock and Correctness Guardrails | 0/TBD | Not started | - |
+| 1. Spec Lock and Correctness Guardrails | 0/3 | Planned | - |
 | 2. Tick Engine and Cycle Oracles | 0/TBD | Not started | - |
 | 3. Trace, Report and CLI Finish | 0/TBD | Not started | - |
 | 4. Demo Walkthrough | 0/TBD | Not started | - |
