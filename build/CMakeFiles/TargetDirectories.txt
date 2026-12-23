@@ -1,0 +1,6 @@
+/Users/yashpersonal/systolic/build/CMakeFiles/sim_lib.dir
+/Users/yashpersonal/systolic/build/CMakeFiles/sim_npu.dir
+/Users/yashpersonal/systolic/build/CMakeFiles/sim_tests.dir
+/Users/yashpersonal/systolic/build/CMakeFiles/test.dir
+/Users/yashpersonal/systolic/build/CMakeFiles/edit_cache.dir
+/Users/yashpersonal/systolic/build/CMakeFiles/rebuild_cache.dir
