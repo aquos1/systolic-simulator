@@ -1,2 +1,0 @@
-/usr/bin/ar qc libsim_lib.a CMakeFiles/sim_lib.dir/src/config.cpp.o CMakeFiles/sim_lib.dir/src/matrix.cpp.o CMakeFiles/sim_lib.dir/src/tiles.cpp.o CMakeFiles/sim_lib.dir/src/state.cpp.o CMakeFiles/sim_lib.dir/src/check.cpp.o CMakeFiles/sim_lib.dir/src/trace.cpp.o CMakeFiles/sim_lib.dir/src/invariants.cpp.o CMakeFiles/sim_lib.dir/src/report.cpp.o CMakeFiles/sim_lib.dir/src/simulator.cpp.o
-/usr/bin/ranlib libsim_lib.a
