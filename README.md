@@ -1,5 +1,7 @@
 # sim_npu
 
+TLDR: Approximating a simulator to do matrix math - determining if the answer is right, and what limited efficiency.
+
 Cycle-approximate C++17 simulator of an 8x8 output-stationary systolic array computing `C = A x B`.
 
 The simulator answers two questions:
